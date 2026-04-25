@@ -1,8 +1,10 @@
 import { useAuth } from "@/contexts/auth-context";
 import { useState } from "react";
-import { View, Text, TextInput, TouchableOpacity, ActivityIndicator } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { useRouter } from "expo-router";
 
 export default function Login() {
+  const router = useRouter();
   const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -43,59 +45,110 @@ export default function Login() {
   };
 
   return (
-    <View className="flex-1 items-center justify-center p-4 bg-gray-50">
-      <View className="bg-white shadow-md rounded-lg p-4 w-full gap-3">
-        <Text className="text-xl font-bold text-center text-gray-800">Login</Text>
-        
-        {generalError && (
-          <Text className="text-red-500 text-sm text-center">
-            {generalError}
-          </Text>
-        )}
-        
-        <TextInput
-          value={email}
-          onChangeText={setEmail}
-          className="h-12 px-4 border border-gray-300 rounded-lg bg-gray-50"
-          placeholder="Enter your email"
-          placeholderTextColor="#9CA3AF"
-          keyboardType="email-address"
-          autoCapitalize="none"
-        />
-        {errors.email && (
-          <Text className="text-red-500 text-sm ml-1">
-            {errors.email[0]}
-          </Text>
-        )}
-        
-        <TextInput
-          value={password}
-          onChangeText={setPassword}
-          className="h-12 px-4 border border-gray-300 rounded-lg bg-gray-50"
-          placeholder="Enter your password"
-          placeholderTextColor="#9CA3AF"
-          secureTextEntry
-        />
-        {errors.password && (
-          <Text className="text-red-500 text-sm ml-1">
-            {errors.password[0]}
-          </Text>
-        )}
-        
-        <TouchableOpacity
-          onPress={handleLogin}
-          disabled={loading}
-          className={`h-12 rounded-lg items-center justify-center mt-2 ${
-            loading ? "bg-blue-400" : "bg-blue-500"
-          }`}
-        >
-          {loading ? (
-            <ActivityIndicator color="white" />
-          ) : (
-            <Text className="text-white font-bold">Login</Text>
-          )}
-        </TouchableOpacity>
-      </View>
-    </View>
+    <KeyboardAvoidingView 
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      className="flex-1"
+    >
+      <ScrollView 
+        contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View className="flex-1 justify-center px-6 bg-white">
+          <View className="items-center mb-12">
+           
+            <Text className="text-3xl font-bold text-gray-900">Welcome Back</Text>
+            <Text className="text-gray-500 mt-2 text-center">
+              Sign in to your account to continue
+            </Text>
+          </View>
+
+          <View className="space-y-4">
+            {generalError && (
+              <View className="bg-red-50 border border-red-200 rounded-xl p-3 mb-2">
+                <Text className="text-red-600 text-sm text-center font-medium">
+                  {generalError}
+                </Text>
+              </View>
+            )}
+            
+
+            <View>
+              <Text className="text-gray-700 text-sm font-semibold mb-2 ml-1">
+                Email Address
+              </Text>
+              <TextInput
+                value={email}
+                onChangeText={setEmail}
+                className={`h-14 px-4 border rounded-xl bg-gray-50 text-gray-900 ${
+                  errors.email ? "border-red-500" : "border-gray-200"
+                }`}
+                placeholder="john@example.com"
+                placeholderTextColor="#9CA3AF"
+                keyboardType="email-address"
+                autoCapitalize="none"
+              />
+              {errors.email && (
+                <Text className="text-red-500 text-xs mt-1 ml-1">
+                  {errors.email[0]}
+                </Text>
+              )}
+            </View>
+            
+
+            <View>
+              <Text className="text-gray-700 text-sm font-semibold mb-2 ml-1">
+                Password
+              </Text>
+              <TextInput
+                value={password}
+                onChangeText={setPassword}
+                className={`h-14 px-4 border rounded-xl bg-gray-50 text-gray-900 ${
+                  errors.password ? "border-red-500" : "border-gray-200"
+                }`}
+                placeholder="Enter your password"
+                placeholderTextColor="#9CA3AF"
+                secureTextEntry
+              />
+              {errors.password && (
+                <Text className="text-red-500 text-xs mt-1 ml-1">
+                  {errors.password[0]}
+                </Text>
+              )}
+            </View>
+            
+   
+            <TouchableOpacity className="items-end">
+              <Text className="text-blue-600 text-sm font-semibold">
+                Forgot Password?
+              </Text>
+            </TouchableOpacity>
+            
+
+            <TouchableOpacity
+              onPress={handleLogin}
+              disabled={loading}
+              className={`h-14 rounded-xl items-center justify-center mt-4 shadow-sm ${
+                loading ? "bg-blue-400" : "bg-blue-500"
+              }`}
+            >
+              {loading ? (
+                <ActivityIndicator color="white" />
+              ) : (
+                <Text className="text-white font-bold text-base">Sign In</Text>
+              )}
+            </TouchableOpacity>
+
+
+            <View className="flex-row justify-center mt-6">
+              <Text className="text-gray-600">Don't have an account? </Text>
+              <TouchableOpacity onPress={() => router.push("/register")}>
+                <Text className="text-blue-600 font-semibold">Sign Up</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }

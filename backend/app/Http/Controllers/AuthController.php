@@ -24,7 +24,7 @@ class AuthController extends Controller
             'image' => ['required', 'image', 'mimes:jpg,jpeg,png'],
         ]);
 
-$image_url = $request->file('image')->store('blogs', 'public');
+$image_url = $request->file('image')->store('users', 'public');
 
         User::create([
             'name' => $request->name,

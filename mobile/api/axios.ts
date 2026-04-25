@@ -2,7 +2,7 @@ import axiosClient from "axios";
 import { getToken } from "@/services/auth-storage";
 
 const axios = axiosClient.create({
-  baseURL: "http://192.168.1.242:8000/api",
+  baseURL: "http://192.168.0.62:8000/api",
   headers: {
     Accept: "application/json",
   },
